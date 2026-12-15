@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AM/NS India – Work Permit Dashboard</title>
+<meta name="claude:search" content="Work permit register dashboard for AM/NS India Pune. Anyone can view department-wise open and closed permits; login is needed only to submit a new permit. Red theme, Excel export.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e60000"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--red:#e60000;--red2:#b80000;--bg:#fff5f5;--card:#fff;--tx:#1f1f24;--mu:#6b6b76;--bd:#f0cfcf;--in:#fff;--okb:#e7f6ec;--ok:#157f3b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1112;--card:#251a1b;--tx:#f5eaea;--mu:#b9a6a7;--bd:#4a2a2c;--in:#1a1112;--okb:#13301d;--ok:#5ad88a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:4px solid var(--red);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--red);font-size:18px}.brand small{display:block;font-weight:500;color:var(--mu);font-size:12px}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:17px;color:var(--red)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit}
+textarea{min-height:64px;resize:vertical}label{font-size:12.5px;color:var(--mu);display:block;margin:0 0 3px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.full{grid-column:1/-1}
+.btn{border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--red);color:#fff}.btn:hover{background:var(--red2)}
+.btn.gh{background:none;color:var(--red);border:1px solid var(--red)}.btn.sm{padding:6px 12px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--red);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--red)}.stat span{font-size:12.5px;color:var(--mu)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:center}th:first-child,td:first-child{text-align:left}
+th{background:var(--red);color:#fff;font-weight:600}tfoot td{font-weight:800}
+.op{color:var(--red);font-weight:700}.cl{color:var(--ok);font-weight:700}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--okb);color:var(--ok)}
+.badge.d{background:#fff0d6;color:#a45a00}.alert{background:#fff0d6;color:#7a4300;border:1px solid #f3c36b;border-left:5px solid #e68a00;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}.hint{font-size:12px;color:var(--mu)}.badge.o{background:#ffe3e3;color:var(--red2)}
+.hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.no{font-weight:700;color:var(--red)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 12px;margin:10px 0;font-size:13.5px}.kv b{display:block;font-size:12px;color:var(--mu);font-weight:500}
+.mu{color:var(--mu);font-size:13px}.msg{color:var(--red2);font-size:13.5px;min-height:18px;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{border:1px solid var(--bd);border-top:4px solid var(--red);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:var(--bg)}.tile h3{margin:0 0 8px;font-size:16px;letter-spacing:.5px}.tile .n{display:flex;justify-content:space-around;font-size:12px}.tile .n b{display:block;font-size:26px;line-height:1.1}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:20}
+.mod.on{display:flex}.box{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:560px;border:1px solid var(--bd)}
+.tabs{display:flex;margin-bottom:14px;border-bottom:2px solid var(--bd)}
+.tabs button{flex:1;background:none;border:0;padding:10px;font:inherit;font-weight:700;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button.on{color:var(--red);border-color:var(--red)}
+.f{margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--red);color:#fff;padding:9px 16px;border-radius:9px;display:none;z-index:30}
+.lnk{background:none;border:0;color:var(--red);cursor:pointer;padding:0;font:inherit;text-decoration:underline;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:300px;overflow:auto}
+.msgb{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:13.5px;max-width:88%;align-self:flex-start}
+.msgb.me{align-self:flex-end;border-color:var(--red)}
+.chips2{font-size:12.5px;color:var(--mu);margin-top:4px}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:50;opacity:0;transition:opacity .2s}
+#bar.on{opacity:1;animation:barm 1.2s ease-in-out infinite}
+@keyframes barm{0%{width:0;left:0}50%{width:70%;left:15%}100%{width:0;left:100%}}
+.btn{transition:transform .1s,background .15s}.btn:active{transform:scale(.96)}
+.btn.busy{position:relative;color:transparent!important;pointer-events:none}
+.btn.busy::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+.btn.gh.busy::after{border-color:var(--red);border-top-color:transparent}
+@keyframes sp{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--red);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+#burst{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:60}
+#burst.on{display:flex}#burst svg{width:110px;height:110px;animation:bpop 1s ease both}
+@keyframes bpop{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.15);opacity:1}65%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes tpop{from{transform:translateX(-50%) scale(.8);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-8px}75%{margin-left:8px}}
+#toast.ok{background:#157f3b;animation:tpop .3s}#toast.err{background:var(--red);animation:shake .4s}#toast.info{background:#e68a00;animation:tpop .3s}
+.card.flash{animation:fl 2.6s ease}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(230,0,0,.65);background:#fff0d6}60%{background:#fff0d6}100%{box-shadow:0 0 0 14px rgba(230,0,0,0)}}
+.mod.on .box{animation:slide .25s ease}@keyframes slide{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.tile{transition:transform .15s,box-shadow .15s}.tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(230,0,0,.18)}
+.prow{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 14px;margin-bottom:8px;transition:transform .12s,box-shadow .12s}.prow:hover{transform:translateX(3px);box-shadow:0 3px 10px rgba(230,0,0,.15)}.prow .no{flex:0 0 28%}.prow .pd{flex:1;font-weight:600}
+#m_adm .atabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}#m_adm .atabs button{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;color:var(--mu);cursor:pointer}#m_adm .atabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+#m_adm .ar{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--bd)}
+@media(max-width:700px){#m_adm .ar{grid-template-columns:1fr 1fr}#m_adm .ar .ap{grid-column:1/-1}}
+#m_adm .nm{font-size:12px;color:var(--mu);margin-top:3px}#m_adm .nm b{color:var(--red)}
+#m_adm table{width:100%;border-collapse:collapse}#m_adm td,#m_adm th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}#m_adm th{color:var(--mu);font-size:12.5px;background:none}
+.topic code{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:4px 8px;word-break:break-all;font-size:14px}.steps{padding-left:20px;line-height:1.7}.steps li{margin-bottom:6px}
+</style></head><body>
+<header><div class="row" style="gap:12px;margin:0"><span style="background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex"><img alt="AM/NS India" style="height:44px;display:block" src="data:image/png;base64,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"></span><div class="brand" style="font-size:17px">Work Permit Dashboard<small>Pune</small></div></div><div class="row" id="who"></div></header>
+<div class="wrap">
+<div class="row" style="margin-bottom:12px"><button class="btn" id="new">+ Submit new permit</button><button class="btn gh" id="xl">Download Excel</button><button class="btn gh" id="inst" style="display:none">Install app</button><a class="btn gh" id="apk" href="amns-permit.apk" style="display:none;text-decoration:none">Android app (APK)</a><span class="mu" id="live">Connecting…</span></div>
+<div id="alert"></div><div id="ov"></div>
+<div class="card"><h2>Department-wise permits</h2><div id="dep"></div></div>
+<div class="card"><h2>Permit register</h2><div class="g"><input id="q" placeholder="Search permit no., name, location…"><select id="fs"><option value="">All status</option><option value="Live">Live (valid)</option><option value="Due">Renewal due</option><option value="Closed">Closed</option></select><select id="fd"></select></div><div class="mu" style="margin-top:6px">Closed permits are shown for the last 45 days. Full history stays in the Google Sheet.</div></div>
+<div id="list"></div></div>
+
+<div class="mod" id="m_auth"><div class="box"><div class="tabs"><button id="t_in" class="on">Sign in</button><button id="t_up">Sign up</button></div>
+<div class="hint" id="ftitle" style="margin-bottom:8px"></div>
+<div class="f" id="fn" style="display:none"><label>Full name</label><input id="a_name" autocomplete="name"></div>
+<div class="f"><label>Employee ID (numbers only)</label><input id="a_id" inputmode="numeric" maxlength="10" autocomplete="username"></div>
+<div class="f" id="fp"><label>Password</label><input id="a_pw" type="password"></div>
+<div class="f" id="fc" style="display:none"><label>Confirm password</label><input id="a_pw2" type="password"></div>
+<div class="row"><button class="btn" id="go" style="flex:1">Sign in</button><button class="btn gh" data-x="m_auth">Close</button></div>
+<div class="hint" id="forgot" style="margin-top:8px">Forgot your password? Ask your admin to reset it.</div><div class="msg" id="msg"></div></div></div>
+
+<div class="mod" id="m_form"><div class="box" style="max-width:700px"><h2>Submit new permit</h2><div class="g" id="fg"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="sub">Submit permit</button><button class="btn gh" data-x="m_form">Cancel</button></div></div></div>
+
+<div class="mod" id="m_dep"><div class="box" style="max-width:780px"><div class="hd" style="align-items:center"><h2 id="dt" style="margin:0"></h2><button class="btn gh sm" data-x="m_dep">Close</button></div><div class="row" style="margin:10px 0"><button class="btn sm" data-s="">All</button><button class="btn gh sm" data-s="Live">Live</button><button class="btn gh sm" data-s="Due">Renewal due</button><button class="btn gh sm" data-s="Closed">Closed</button></div><div id="dl"></div></div></div>
+
+<div class="mod" id="m_det"><div class="box" style="max-width:760px"><div class="hd" style="align-items:center"><h2 id="dtt" style="margin:0"></h2><button class="btn gh sm" data-x="m_det">Close</button></div><div id="dtb"></div></div></div>
+<div class="mod" id="m_adm"><div class="box" style="max-width:980px"><div class="hd" style="align-items:center"><h2 style="margin:0">Admin · developer page</h2><button class="btn gh sm" data-x="m_adm">Close</button></div><div id="admb"></div></div></div>
+<div class="mod" id="m_not"><div class="box" style="max-width:560px"><div class="hd" style="align-items:center"><h2 style="margin:0">🔔 Mobile alerts</h2><button class="btn gh sm" data-x="m_not">Close</button></div><div id="nb"></div></div></div>
+<div class="mod" id="m_ren"><div class="box" style="max-width:720px"><div class="hd" style="align-items:center"><h2 id="rt" style="margin:0"></h2><button class="btn gh sm" data-x="m_ren">Close</button></div><div id="rb"></div></div></div>
+<div id="bar"></div><div id="burst"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#157f3b"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwCK7wYdFd17iGP9ZZlKW3-OW9Z3QkmCMxAzjiG7YbGD67iaAueC1l9p2kouh9qZO9n/exec';
+let AREAS={'Rolling Section':['Pickling','Mill-1','Mill-2','CRSLT1','CRTRM1','CRTRM2','HRSLT1'],'CGL':['CGL-1','CGL-2','UK slitter','B&K'],'CCL':['CCL-1','CCL-2','CCL-2 RTO','Workshop','FSL'],'Logistics':['Packing','Loading'],'Utility':['ETP-1','ETP-2','Boiler'],'Stores':['Stores'],'CRM':['CRM'],'ARP':['ARP'],'ADMIN':['Admin'],'SAFETY':['Safety']};
+let DEPT=Object.keys(AREAS),lastAuto=0;
+const TYPES=['Hot work','Cold work','Confined space','Work at height','Electrical','Excavation','Other'];
+const SHIFTS=['General','A','B','C'];
+let curDept=null,curSt='',me=null,perms=null,ren=[],mode='login',curRen=null,renNo=null,openRid=null;
+try{me=JSON.parse(localStorage.getItem('amns_me')||'null')}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=id=>(document.getElementById(id).value||'').trim();
+const isId=x=>/^\d{3,10}$/.test(x);
+const stOf=p=>p.status==='Closed'?'Closed':((p.until&&new Date(p.until)<new Date())?'Due':'Live');
+const fdt=x=>{const d=new Date(x);return isNaN(d)?'':d.toLocaleString()};
+const OKRX=/^(Permit submitted|Permit closed|Renewal request sent|Message sent|Renewal approved|Renewal rejected|Request cancelled|Logged in|Account created|Password changed|Password reset|Email saved|Saved|Deleted|Area added|Account deleted|Created \d+|Test notification sent|Mobile alerts on|Mobile alerts off|Copied)/;
+function burst(){const b=$('#burst');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(burst.h);burst.h=setTimeout(()=>b.classList.remove('on'),1100)}
+function toast(m){const t=$('#toast'),ok=OKRX.test(m),info=/^🔔/.test(m);
+ t.className=ok?'ok':info?'info':'err';t.textContent=(ok?'✔ ':'')+m;t.style.display='block';
+ if(ok)burst();clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+let pend=0,lastBtn=null,lastClick=0,busyBtns=[];
+document.addEventListener('click',e=>{const b=e.target.closest('button.btn');if(b){lastBtn=b;lastClick=Date.now()}},true);
+async function call(o){
+ if(API.startsWith('PASTE'))throw new Error('Backend URL not set in index.html');
+ pend++;$('#bar').classList.add('on');
+ if(lastBtn&&Date.now()-lastClick<800&&!busyBtns.includes(lastBtn)){lastBtn.classList.add('busy');busyBtns.push(lastBtn)}
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)});
+  if(!r.ok)throw new Error('Server '+r.status);return await r.json()}
+ finally{pend--;if(!pend){$('#bar').classList.remove('on');busyBtns.forEach(b=>b.classList.remove('busy'));busyBtns=[]}}}
+async function hsh(id,pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('amns:'+id+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function save(){try{me?localStorage.setItem('amns_me',JSON.stringify(me)):localStorage.removeItem('amns_me')}catch(e){}}
+function show(id,on){$('#'+id).classList.toggle('on',on)}
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{show(b.dataset.x,false);if(b.dataset.x==='m_dep')curDept=null;if(b.dataset.x==='m_det')curDet=null;if(b.dataset.x==='m_ren'){curRen=null;renNo=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{curSt=b.dataset.s;fillDept()});
+
+/* ---------- login / signup ---------- */
+function setMode(m){mode=m;const su=m==='signup';
+ $('#fn').style.display=$('#fc').style.display=su?'block':'none';$('#forgot').style.display=su?'none':'block';
+ $('#t_in').classList.toggle('on',!su);$('#t_up').classList.toggle('on',su);
+ $('#go').textContent=su?'Create account':'Sign in';$('#msg').textContent=''}
+$('#t_in').onclick=()=>setMode('login');$('#t_up').onclick=()=>setMode('signup');
+function openAuth(){setMode('login');show('m_auth',true)}
+$('#go').onclick=async()=>{
+ const id=g('a_id'),pw=$('#a_pw').value,m=$('#msg');
+ if(!isId(id))return m.textContent='Employee ID must be numbers only (3–10 digits)';
+ let name='';
+ if(mode==='signup'){name=g('a_name').replace(/["\\]/g,'');
+  if(!name)return m.textContent='Enter your full name';
+  if(pw.length<6)return m.textContent='Password must be at least 6 characters';
+  if(pw!==$('#a_pw2').value)return m.textContent='Passwords do not match'}
+ else if(!pw)return m.textContent='Enter your password';
+ m.textContent='Please wait… (can take a few seconds)';$('#go').disabled=true;
+ try{const h=await hsh(id,pw),r=await call(mode==='signup'?{action:'signup',id,name,hash:h}:{action:'login',id,hash:h});
+  if(r.ok){me={id,name:r.name||name,admin:!!r.admin,h};save();head();show('m_auth',false);toast(mode==='signup'?'Account created':'Logged in');render();load().then(route)}
+  else m.textContent=r.msg||'Failed'}
+ catch(e){m.textContent='Cannot reach server: '+e.message}
+ $('#go').disabled=false};
+function head(){
+ $('#who').innerHTML=me?`<span><b>${esc(me.name)}</b> · ${esc(me.id)}</span><button class="btn gh sm" id="mb">🔔 Mobile alerts</button><button class="btn gh sm" id="cp">Change password</button>${me.admin?'<button class="btn sm" id="ad">Admin</button>':''}<button class="btn gh sm" id="lo">Logout</button>`:'<button class="btn sm" id="li">Login</button>';
+ if(!me){$('#li').onclick=openAuth;return}
+ $('#lo').onclick=()=>{me=null;ren=[];save();head();render()};
+ $('#mb').onclick=openNotify;
+ $('#cp').onclick=async()=>{const a=prompt('New password (minimum 6 characters)');if(!a)return;if(a.length<6)return toast('Password too short');
+  try{const h=await hsh(me.id,a),r=await call({action:'changepw',id:me.id,hash:me.h,newhash:h});if(r.ok){me.h=h;save();toast('Password changed')}else toast(r.msg||'Failed')}catch(e){toast('Cannot reach server')}};
+ const ad=$('#ad');if(ad)ad.onclick=openAdm;}
+
+/* ---------- mobile alerts (ntfy) ---------- */
+function openNotify(){drawNotify();show('m_not',true)}
+function drawNotify(topic){
+ $('#nb').innerHTML=`<p>Get a notification on your phone when a permit is about to expire, when a renewal needs your approval, and when a renewal is decided.</p>
+ <ol class="steps"><li>Install the free app <b>ntfy</b> (Android: Google Play · iPhone: App Store).</li>
+ <li>Open it, tap <b>+</b>, keep the server <b>ntfy.sh</b> and enter your topic:<div class="topic" style="margin-top:6px">${topic?`<code id="tp">${esc(topic)}</code> <button class="btn gh sm" id="n_copy">Copy</button>`:'<span class="mu">Tap “'+(me.alerts?'Show my topic':'Enable mobile alerts')+'” below</span>'}</div></li>
+ <li>Tap <b>Send test notification</b>. Your phone should buzz within a few seconds.</li></ol>
+ <div class="row"><button class="btn" id="n_on">${me.alerts?'Show my topic':'Enable mobile alerts'}</button><button class="btn gh" id="n_test">Send test notification</button>${me.alerts?'<button class="btn gh" id="n_off">Turn off</button>':''}</div>
+ <div class="hint" style="margin-top:10px">Keep your topic private – anyone who knows it can read your alerts. Alerts only contain the permit number and area. They are a reminder, not a replacement for checking permits on the dashboard.</div>`;
+ $('#n_on').onclick=async()=>{try{const r=await call({action:'notify_setup',id:me.id,hash:me.h});if(r.ok){me.alerts=true;save();drawNotify(r.topic);toast('Mobile alerts on')}else toast(r.msg||'Failed')}catch(e){toast('Cannot reach server')}};
+ $('#n_test').onclick=async()=>{try{const r=await call({action:'notify_test',id:me.id,hash:me.h});toast(r.ok?'Test notification sent':(r.msg||'Failed'))}catch(e){toast('Cannot reach server')}};
+ const off=$('#n_off');if(off)off.onclick=async()=>{try{const r=await call({action:'notify_off',id:me.id,hash:me.h});if(r.ok){me.alerts=false;save();drawNotify();toast('Mobile alerts off')}else toast(r.msg||'Failed')}catch(e){toast('Cannot reach server')}};
+ const cp=$('#n_copy');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(topic);toast('Copied')}catch(e){toast('Select and copy the topic manually')}}}
+
+/* ---------- submit permit ---------- */
+$('#new').onclick=()=>{if(!me){openAuth();toast('Please login to submit a permit');return}
+ const d=new Date().toISOString().slice(0,10);
+ const f=(i,l,t,v)=>`<div><label>${l}</label><input id="p_${i}" type="${t||'text'}" value="${esc(v||'')}"></div>`;
+ const s=(i,l,a,ph)=>`<div><label>${l}</label><select id="p_${i}">${ph?'<option value="">Select…</option>':''}${a.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>`;
+ const cr=(i,l)=>`<div class="full certrow"><label style="display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--tx);margin:0;flex:1 1 240px"><input type="checkbox" id="p_${i}" style="width:20px;height:20px"> ${l}</label><input id="p_${i}_no" placeholder="Certificate no." maxlength="50" disabled style="flex:0 1 200px"></div>`;
+ const yn=(i,l)=>`<label style="display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--tx);margin:4px 0"><input type="checkbox" id="p_${i}" style="width:20px;height:20px"> ${l}</label>`;
+ $('#fg').innerHTML=f('no','Permit no.')+s('dept','Department',DEPT)+'<div><label>Area</label><select id="p_area"></select></div>'+s('type','Permit type',TYPES)+s('shift','Shift',SHIFTS)+f('date','Date','date',d)+f('from','Valid from','time')+f('to','Valid to','time')+f('applicant','Applicant')+f('holder','Permit holder')+
+ '<div class="full"><label>Location / equipment</label><input id="p_location"></div><div class="full"><label>Work description</label><textarea id="p_desc"></textarea></div>'+
+ '<div class="full"><h2 style="margin:6px 0 0">Certificates &amp; checklists</h2><div class="hint">Tick what is available / completed and enter its certificate number.</div>'+cr('elec','Electrical certificate available')+cr('wah','Work at height checklist completed')+cr('loto','LOTO (lock-out / tag-out) applied')+cr('conf','Confined space entry certificate available')+yn('crit','Critical activity')+'</div>'+
+ '<div class="full hint">Electrical, Work at height and Confined space permits need their certificate ticked. Renewal is due at the Valid-to time, or at shift end if earlier: General 17:30 · A 14:00 · B 22:00 · C 06:00. A closed permit cannot be reopened.</div>';
+ const fa=()=>{$('#p_area').innerHTML=(AREAS[g('p_dept')]||['General']).map(x=>`<option>${esc(x)}</option>`).join('')};$('#p_dept').onchange=fa;fa();['elec','wah','loto','conf'].forEach(i=>{$('#p_'+i).onchange=()=>{const n=$('#p_'+i+'_no');n.disabled=!$('#p_'+i).checked;if(n.disabled)n.value='';else n.focus()}});
+ show('m_form',true)};
+$('#sub').onclick=async()=>{
+ if(!me)return;const k=['no','dept','area','type','shift','date','from','to','applicant','holder','location','desc'],d={};
+ k.forEach(x=>d[x]=g('p_'+x));['elec','wah','loto','conf','crit'].forEach(x=>d[x]=$('#p_'+x).checked?'Yes':'No');const miss=k.filter(x=>!d[x]);if(miss.length)return toast('Fill all fields: '+miss.join(', '));
+ if(d.type==='Electrical'&&d.elec!=='Yes')return toast('Tick the electrical certificate for an Electrical permit');
+ if(d.type==='Work at height'&&d.wah!=='Yes')return toast('Tick the work at height checklist for this permit');
+ if(d.type==='Confined space'&&d.conf!=='Yes')return toast('Tick the confined space certificate for this permit');
+ const nums={};for(const i of ['elec','wah','loto','conf']){nums[i]=g('p_'+i+'_no');if(d[i]==='Yes'&&!nums[i])return toast('Enter the certificate number for every ticked certificate')}
+ d.no=d.no.replace(/[^A-Za-z0-9_-]/g,'-');
+ if((perms||[]).some(p=>p.no===d.no))return toast('This permit number already exists');
+ const P={PermitNo:d.no,Dept:d.dept,Area:d.area,Type:d.type,Shift:d.shift,Date:d.date,From:d.from,To:d.to,Applicant:d.applicant,Holder:d.holder,Location:d.location,Desc:d.desc,ElecCert:d.elec,WahCert:d.wah,Loto:d.loto,ConfCert:d.conf,Critical:d.crit,ElecNo:nums.elec,WahNo:nums.wah,LotoNo:nums.loto,ConfNo:nums.conf};
+ $('#sub').disabled=true;$('#sub').textContent='Submitting…';
+ try{const r=await call({action:'submit',id:me.id,hash:me.h,permit:P});
+  if(r.ok){show('m_form',false);toast('Permit submitted');perms=perms||[];perms.unshift({id:P.PermitNo,no:P.PermitNo,dept:P.Dept,area:P.Area,type:P.Type,status:'Open',date:P.Date,from:P.From,to:P.To,applicant:P.Applicant,holder:P.Holder,authoriser:'',location:P.Location,desc:P.Desc,byId:me.id,byName:me.name,at:new Date().toISOString(),shift:P.Shift,until:r.until,renewals:'0',elec:P.ElecCert,wah:P.WahCert,loto:P.Loto,conf:P.ConfCert,crit:P.Critical,eno:P.ElecNo,wno:P.WahNo,lno:P.LotoNo,cno:P.ConfNo,pending:''});if(prevSig)prevSig[P.PermitNo]=sig(perms[0]);flash[P.PermitNo]=Date.now();render();load()}else toast(r.msg||'Not allowed – login again')}
+ catch(e){toast('Cannot reach server')}
+ $('#sub').disabled=false;$('#sub').textContent='Submit permit'};
+
+/* ---------- data ---------- */
+const norm=r=>({id:r.PermitNo,no:r.PermitNo,dept:r.Dept,area:r.Area,type:r.Type,status:r.Status,date:r.Date,from:r.From,to:r.To,applicant:r.Applicant,holder:r.Holder,authoriser:r.Authoriser,location:r.Location,desc:r.Desc,byId:r.ById,byName:r.ByName,at:r.At,closedAt:r.ClosedAt,shift:r.Shift,until:r.ValidUntil,renewals:r.Renewals,elec:r.ElecCert,wah:r.WahCert,loto:r.Loto,conf:r.ConfCert,crit:r.Critical,eno:r.ElecNo,wno:r.WahNo,lno:r.LotoNo,cno:r.ConfNo,pending:r.PendingTo});
+let prevSig=null,flash={},lastUpd='Connecting…',nextAt=Date.now()+30000,loading=false;
+const sig=p=>[p.status,p.until,p.pending,p.renewals].join('|');
+async function load(){
+ loading=true;$('#live').innerHTML='<span class="spin"></span> Refreshing…';
+ try{const r=await call(me?{action:'list',id:me.id,hash:me.h}:{action:'list'});const m=r.authed?{ok:true,renewals:r.renewals,approves:r.approves,admin:r.admin}:null;
+  perms=(r.permits||[]).filter(x=>x.PermitNo).map(norm).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  if(r.areas&&r.areas.length){const A={};r.areas.forEach(x=>{(A[x.Dept]=A[x.Dept]||[]).push(x.Area)});AREAS=A;DEPT=Object.keys(A)}
+  $('#t_up').style.display=r.signup===false?'none':'';
+  if(m&&m.ok&&me){me.alerts=!!r.alerts;ren=m.renewals||[];me.approves=m.approves||[];if(me.admin!==!!m.admin){me.admin=!!m.admin;save();head()}}
+  if(perms.some(p=>stOf(p)==='Due'&&!p.pending)&&Date.now()-lastAuto>90000){lastAuto=Date.now();call({action:'autorenew'}).then(x=>{if(x&&x.created)load()}).catch(()=>{})}
+  lastUpd='● Updated '+new Date().toLocaleTimeString()
+  const cur={};perms.forEach(p=>cur[p.no]=sig(p));
+  if(prevSig){let nw=0,ch=0;perms.forEach(p=>{if(!(p.no in prevSig)){nw++;flash[p.no]=Date.now()}else if(prevSig[p.no]!==cur[p.no]){ch++;flash[p.no]=Date.now()}});
+   if(nw||ch)toast('🔔 '+(nw?nw+' new permit(s)':'')+(nw&&ch?', ':'')+(ch?ch+' updated':''))}
+  prevSig=cur}
+ catch(e){if(perms===null)perms=[];lastUpd='Cannot reach server – '+e.message}
+ loading=false;nextAt=Date.now()+30000;
+ if(openRid&&ren.find(x=>x.RenewalId===openRid)){const r=openRid;openRid=null;openThread(r)}
+ render()}
+function render(){
+ const all=perms||[],today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ const live=all.filter(p=>stOf(p)==='Live').length,due=all.filter(p=>stOf(p)==='Due').length,cl=all.filter(p=>stOf(p)==='Closed').length,S=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+ $('#ov').innerHTML=perms===null?'':`<div class="stats">${S(all.length,'Permits shown')}${S(live,'Live (valid)')}${S(due,'Renewal due')}${S(cl,'Closed (45 days)')}${S(all.filter(p=>p.date===today).length,'Submitted for today')}</div>`;
+ const mineDue=me?all.filter(p=>p.byId===me.id&&stOf(p)==='Due'):[];
+ const wait=me?ren.filter(r=>r.Status==='Pending'&&String(r.ToId).split(',').includes(me.id)):[];
+ let al='';
+ if(mineDue.length)al+=`<div class="alert">⚠ <b>${mineDue.length}</b> of your permits expired – renewal request goes to the area team automatically (or close them): <b>${mineDue.map(p=>esc(p.no)).join(', ')}</b></div>`;
+ if(wait.length)al+=`<div class="alert">🔔 <b>${wait.length}</b> renewal request(s) waiting for you: ${wait.map(r=>`<button class="btn sm" data-open="${esc(r.RenewalId)}">${esc(r.PermitNo)} · ${esc(r.ReqByName)}</button>`).join(' ')}</div>`;
+ $('#alert').innerHTML=al;
+ document.title=((mineDue.length+wait.length)?'('+(mineDue.length+wait.length)+') ':'')+'AM/NS India – Work Permit Dashboard';
+ const ds=[...new Set([...DEPT,...all.map(p=>p.dept).filter(Boolean)])];
+ $('#dep').innerHTML=`<div class="tiles">${ds.map(d=>{const a=all.filter(p=>p.dept===d),l=a.filter(p=>stOf(p)==='Live').length,u=a.filter(p=>stOf(p)==='Due').length;return `<div class="tile" data-d="${esc(d)}"><h3>${esc(d)}</h3><div class="n"><div class="op"><b>${l}</b>Live</div><div style="color:#a45a00;font-weight:700"><b>${u}</b>Due</div><div class="cl"><b>${a.length-l-u}</b>Closed</div></div><div class="mu">Total ${a.length}</div></div>`}).join('')}</div>`;
+ document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{curDept=t.dataset.d;curSt='';fillDept();show('m_dep',true)});
+ const fd=$('#fd'),cur=fd.value;fd.innerHTML='<option value="">All departments</option>'+ds.map(d=>`<option ${d===cur?'selected':''}>${esc(d)}</option>`).join('');
+ const s=$('#q').value.toLowerCase(),st=$('#fs').value,dp=fd.value;
+ const l=all.filter(p=>(!st||stOf(p)===st)&&(!dp||p.dept===dp)&&(!s||[p.no,p.type,p.dept,p.applicant,p.holder,p.location,p.desc].join(' ').toLowerCase().includes(s)));
+ $('#list').innerHTML=perms===null?'<div class="mu">Loading…</div>':l.map(row).join('')||'<div class="mu">No permits found.</div>';
+ bindActs();fillDept();if(curDet&&$('#m_det').classList.contains('on'))drawDet();if(curRen&&$('#m_ren').classList.contains('on'))drawRen()}
+function badge(p){const s=stOf(p);return s==='Closed'?'<span class="badge">CLOSED</span>':s==='Due'?`<span class="badge d">${p.pending?'RENEWAL PENDING':'RENEWAL DUE'}</span>`:'<span class="badge o">LIVE</span>'}
+function row(p){return `<div class="card prow${flash[p.no]&&Date.now()-flash[p.no]<5000?' flash':''}" data-p="${esc(p.no)}"><div class="no">${esc(p.no)}${p.crit==='Yes'?' <span class="badge d" style="background:#e60000;color:#fff">CRITICAL</span>':''}</div><div class="pd">${esc(p.dept)}</div>${badge(p)}<span class="mu">›</span></div>`}
+let curDet=null;
+function openDet(no){curDet=no;drawDet();show('m_det',true)}
+function drawDet(){const p=(perms||[]).find(x=>x.no===curDet);$('#dtt').textContent='Permit '+(curDet||'');$('#dtb').innerHTML=p?card(p):'<div class="mu">Permit not found (closed permits older than 45 days are not loaded).</div>';bindActs()}
+function bindActs(){
+ document.querySelectorAll('.prow').forEach(r=>r.onclick=()=>openDet(r.dataset.p));
+ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.act==='thread')return openThread(b.dataset.rid);
+  act(b)});
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openThread(b.dataset.open))}
+function fillDept(){if(!curDept)return;const a=(perms||[]).filter(p=>p.dept===curDept),l=a.filter(p=>!curSt||stOf(p)===curSt);
+ $('#dt').textContent=curDept+' — '+a.filter(p=>stOf(p)==='Live').length+' live · '+a.filter(p=>stOf(p)==='Due').length+' renewal due · '+a.filter(p=>stOf(p)==='Closed').length+' closed';
+ $('#dl').innerHTML=l.map(row).join('')||'<div class="mu">No permits.</div>';bindActs()}
+const yl=v=>v==='Yes'?'✔':'✘';
+const yc=(v,n)=>v==='Yes'?'✔'+(n?' (No. '+esc(n)+')':''):'✘';
+function card(p){const mine=me&&p.byId===me.id,s=stOf(p),pr=ren.find(r=>r.PermitNo===p.no&&r.Status==='Pending');
+ const bd=s==='Closed'?'<span class="badge">CLOSED</span>':s==='Due'?`<span class="badge d">${p.pending?'RENEWAL PENDING':'RENEWAL DUE'}</span>`:'<span class="badge o">LIVE</span>';
+ const canClose=me&&s!=='Closed'&&(mine||me.admin||(me.approves||[]).includes(p.dept+'|'+p.area));
+ let btn='';
+ if(me&&s!=='Closed'&&(canClose||pr)){btn=`<div class="row" style="margin-top:8px">${pr?`<button class="btn sm" data-act="thread" data-rid="${esc(pr.RenewalId)}">Open renewal request</button>`:''}${canClose?`<button class="btn gh sm" data-act="close" data-no="${esc(p.id)}">Close permit</button>`:''}</div>`}
+ const info=s==='Due'?`<div class="hint" style="margin-top:6px">${p.pending?'Renewal request sent to the area team. Waiting for approval.':'Renewal request is being created automatically for the area team…'}</div>`:'';
+ return `<div class="card${flash[p.no]&&Date.now()-flash[p.no]<5000?' flash':''}"><div class="hd"><div class="no">${esc(p.no)} · ${esc(p.type)}${p.crit==='Yes'?' <span class="badge d" style="background:#e60000;color:#fff">CRITICAL</span>':''}</div>${bd}</div>
+ <div class="kv"><div><b>Department</b>${esc(p.dept)}</div><div><b>Area</b>${esc(p.area||'-')}</div><div><b>Shift</b>${esc(p.shift||'-')}</div><div><b>Valid until</b>${esc(fdt(p.until)||'-')}</div><div><b>Renewed</b>${esc(p.renewals||0)} time(s)</div><div><b>Date</b>${esc(p.date)}</div><div><b>Valid</b>${esc(p.from)} – ${esc(p.to)}</div><div><b>Applicant</b>${esc(p.applicant)}</div><div><b>Permit holder</b>${esc(p.holder)}</div>${p.authoriser?`<div><b>Authorised by</b>${esc(p.authoriser)}</div>`:''}<div><b>Location</b>${esc(p.location)}</div></div>
+ <div class="mu"><b>Work:</b> ${esc(p.desc)}</div>
+ <div class="chips2">Electrical cert: <b>${yc(p.elec,p.eno)}</b> · Work at height: <b>${yc(p.wah,p.wno)}</b> · LOTO: <b>${yc(p.loto,p.lno)}</b> · Confined space: <b>${yc(p.conf,p.cno)}</b> · Critical activity: <b>${esc(yl(p.crit))}</b></div>
+ <div class="mu" style="margin-top:6px">By ${esc(p.byName)} (${esc(p.byId)}) · ${esc(fdt(p.at))}${p.closedAt?' · Closed '+esc(fdt(p.closedAt)):''}</div>${info}${btn}</div>`}
+async function act(b){
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Click again to confirm';return}
+ b.disabled=true;
+ try{const r=await call({action:'close',id:me.id,hash:me.h,no:b.dataset.no});toast(r.ok?'Permit closed':(r.msg||'Not allowed'));if(r.ok){const p=(perms||[]).find(x=>x.no===b.dataset.no);if(p){p.status='Closed';p.closedAt=new Date().toISOString();p.pending='';if(prevSig)prevSig[p.no]=sig(p);flash[p.no]=Date.now()}render()}load()}
+ catch(e){toast('Cannot reach server')}}
+
+/* ---------- renewal page ---------- */
+function openThread(rid){curRen=rid;renNo=null;drawRen();show('m_ren',true)}
+async function renCall(action,extra,okMsg,quick){
+ try{const r=await call(Object.assign({action,id:me.id,hash:me.h},extra));toast(r.ok?okMsg:(r.msg||'Failed'));
+  if(r.ok&&!quick)await load();return r}
+ catch(e){toast('Cannot reach server')}}
+function drawRen(){
+ const b=$('#rb'),t=$('#rt'),ids=['c_msg','a_app','a_hol','a_d','a_t'],keep={};
+ ids.forEach(i=>{const e=document.getElementById(i);if(e)keep[i]=e.value});
+ if(curRen){
+  const r=ren.find(x=>x.RenewalId===curRen);
+  if(!r){b.innerHTML='<div class="mu">Loading…</div>';t.textContent='Renewal';return}
+  let th=[];try{th=JSON.parse(r.Thread||'[]')}catch(e){}
+  const rev=me&&String(r.ToId).split(',').includes(me.id),req=me&&r.ReqById===me.id,pend=r.Status==='Pending';
+  const p=(perms||[]).find(x=>x.no===r.PermitNo)||{};
+  t.textContent='Renewal · Permit '+r.PermitNo;
+  const d0=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  b.innerHTML=`<div class="kv"><div><b>Status</b>${esc(r.Status)}</div><div><b>Permit owner</b>${esc(r.ReqByName)} (${esc(r.ReqById)})</div><div><b>Area team</b>${esc(r.ToName||r.ToId)}</div>${r.DecidedBy?`<div><b>Decided by</b>${esc(r.DecidedBy)}</div>`:''}${r.NewValidTo?`<div><b>New valid-to</b>${esc(fdt(r.NewValidTo))}</div><div><b>Applicant</b>${esc(r.Applicant)}</div><div><b>Permit holder</b>${esc(r.Holder)}</div><div><b>Authorised by</b>${esc(r.Authoriser)}</div>`:''}</div>
+  <div class="chat">${th.map(m=>`<div class="msgb ${me&&m.by===me.id?'me':''}"><b>${esc(m.name)} (${esc(m.by)})</b> <span class="mu">${esc(fdt(m.t))}</span><div>${esc(m.msg)}</div></div>`).join('')}</div>`+
+  (pend&&(rev||req)?`<label>Message</label><textarea id="c_msg"></textarea><div class="row"><button class="btn gh sm" id="c_send">Send message</button></div>`:'<div class="mu">This renewal is '+esc(r.Status)+'.</div>')+
+  (pend&&rev?`<div class="card" style="margin:12px 0 0"><h2>Approver: set the renewal details</h2><div class="hint">You are recorded as the authoriser of this renewal.</div><div class="g"><div><label>Applicant</label><input id="a_app" value="${esc(p.applicant||'')}"></div><div><label>Permit holder</label><input id="a_hol" value="${esc(p.holder||'')}"></div><div><label>New valid-to date</label><input id="a_d" type="date" value="${d0}"></div><div><label>New valid-to time</label><input id="a_t" type="time"></div></div><div class="row" style="margin-top:10px"><button class="btn sm" id="c_ok">Approve renewal</button><button class="btn gh sm" id="c_no">Reject</button></div></div>`:'');
+  ids.forEach(i=>{const e=document.getElementById(i);if(e&&keep[i]!==undefined)e.value=keep[i]});
+  const bt=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn};
+  const msg=()=>{const e=document.getElementById('c_msg');return e?e.value.trim():''};
+  bt('c_send',async()=>{const m=msg();if(!m)return toast('Type a message');const x=await renCall('renew_comment',{rid:r.RenewalId,msg:m},'Message sent',true);if(x&&x.ok){r.Thread=x.thread;document.getElementById('c_msg').value='';drawRen()}});
+  bt('c_ok',async()=>{const v={applicant:g('a_app'),holder:g('a_hol'),newDate:g('a_d'),newTime:g('a_t')};
+   if(!v.applicant||!v.holder||!v.newDate||!v.newTime)return toast('Fill applicant, permit holder and the new valid-to date and time');
+   if(!confirm('Approve this renewal?'))return;
+   const x=await renCall('renew_decide',Object.assign({rid:r.RenewalId,decision:'approve',msg:msg()},v),'Renewal approved',true);
+   if(x&&x.ok){r.Status='Approved';r.DecidedBy=me.id+' '+me.name;r.Applicant=v.applicant;r.Holder=v.holder;r.Authoriser=me.name+' ('+me.id+')';r.NewValidTo=x.until;
+    const pp=(perms||[]).find(y=>y.no===r.PermitNo);if(pp){pp.until=x.until;pp.shift=x.shift;pp.renewals=x.renewals;pp.pending='';pp.applicant=v.applicant;pp.holder=v.holder;pp.authoriser=r.Authoriser;if(prevSig)prevSig[pp.no]=sig(pp);flash[pp.no]=Date.now()}
+    drawRen();render();load()}});
+  bt('c_no',async()=>{if(!confirm('Reject this renewal?'))return;
+   const x=await renCall('renew_decide',{rid:r.RenewalId,decision:'reject',msg:msg()},'Renewal rejected',true);
+   if(x&&x.ok){r.Status='Rejected';r.DecidedBy=me.id+' '+me.name;const pp=(perms||[]).find(y=>y.no===r.PermitNo);if(pp)pp.pending='';drawRen();render();load()}});
+ }}
+function route(){if(location.hash==='#admin'){if(!me){openAuth();toast('Login as admin');return}if(me.admin)openAdm();return}const m=location.hash.match(/^#renewal=(\w+)/);if(!m)return;openRid=m[1];if(!me){openAuth();toast('Login to open the renewal');return}if(ren.find(x=>x.RenewalId===openRid)){const r=openRid;openRid=null;openThread(r)}}
+window.addEventListener('hashchange',route);
+
+$('#xl').onclick=()=>{if(!perms||!perms.length)return toast('No permits to export');
+ const r=perms.map(p=>({'Permit No':p.no,Department:p.dept,Area:p.area,Type:p.type,Shift:p.shift,Status:({Live:'Live',Due:'Renewal due',Closed:'Closed'})[stOf(p)],'Valid Until':p.until,Renewals:p.renewals,Date:p.date,'Valid From':p.from,'Valid To':p.to,Applicant:p.applicant,'Permit Holder':p.holder,'Authorised By':p.authoriser,Location:p.location,'Work Description':p.desc,'Electrical Cert':p.elec,'Electrical Cert No':p.eno,'WAH Cert No':p.wno,'LOTO Cert No':p.lno,'Confined Space Cert No':p.cno,'Work at Height':p.wah,LOTO:p.loto,'Confined Space':p.conf,'Critical Activity':p.crit,'Submitted By':p.byName+' ('+p.byId+')','Submitted At':p.at,'Closed At':p.closedAt||''}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r),'Permit Register');XLSX.writeFile(wb,'Permit_Register.xlsx')};
+
+/* ---------- admin (developer) panel ---------- */
+let admCfg=null,admTab='areas';
+const admCall=o=>call(Object.assign({id:me.id,hash:me.h},o));
+function openAdm(){if(!me||!me.admin)return toast('Admin only');show('m_adm',true);admReload()}
+async function admReload(){
+ try{const r=await admCall({action:'admin_config'});
+  if(!r.ok){toast(r.msg||'Admin only');show('m_adm',false);return}
+  admCfg=r;admDraw()}catch(e){toast('Cannot reach server')}}
+function admNames(csv){const u={};admCfg.users.forEach(x=>u[x.EmpID]=x.Name);
+ return String(csv||'').split(/[,\s;]+/).filter(x=>/^\d{3,10}$/.test(x)).map(x=>u[x]?`${esc(x)} – ${esc(u[x])}`:`<b>${esc(x)} – NO ACCOUNT</b>`).join('<br>')}
+function admDraw(){
+ const tabs=[['areas','Areas & approvers'],['users','Users'],['settings','Settings']];
+ let h=`<div class="atabs">${tabs.map(t=>`<button data-at="${t[0]}" class="${admTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
+ if(admTab==='areas'){
+  h+=`<div class="card"><h2>Add area</h2><div class="g"><div><label>Department</label><input id="x_d" list="adl"></div><div><label>Area</label><input id="x_a"></div><div style="grid-column:span 2"><label>Approver employee IDs (comma separated)</label><input id="x_p" placeholder="20061725, 20054353"></div></div><div class="row" style="margin-top:10px"><button class="btn" id="x_go">Add area</button></div></div>
+  <datalist id="adl">${[...new Set(admCfg.areas.map(a=>a.Dept))].map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+  <div class="card"><h2>Areas and who approves renewals</h2><div class="mu">When a permit in an area expires, the renewal request goes automatically to every approver listed here. Each approver needs an account (Users tab).</div>
+  ${admCfg.areas.map((a,i)=>`<div class="ar"><div><label>Department</label><input data-i="${i}" data-f="d" value="${esc(a.Dept)}"></div><div><label>Area</label><input data-i="${i}" data-f="a" value="${esc(a.Area)}"></div><div class="ap"><label>Approvers</label><input data-i="${i}" data-f="p" value="${esc(a.Approvers)}"><div class="nm" id="nm${i}">${admNames(a.Approvers)||'<b>No approvers – renewals will not be created</b>'}</div></div><div class="row"><button class="btn sm" data-save="${i}">Save</button><button class="btn gh sm" data-adel="${i}">Delete</button></div></div>`).join('')||'<div class="mu">No areas yet</div>'}</div>`}
+ if(admTab==='users'){
+  h+=`<div class="card"><h2>Create account</h2><div class="g"><div><label>Employee ID</label><input id="x_uid" inputmode="numeric" maxlength="10"></div><div><label>Name</label><input id="x_unm"></div><div><label>Temporary password</label><input id="x_upw" type="text"></div></div><div class="row" style="margin-top:10px"><button class="btn" id="x_ugo">Create account</button><span class="mu">Tell the person to login and use “Change password”.</span></div></div>
+  <div class="card"><h2>Users (${admCfg.users.length})</h2><div style="overflow:auto"><table><tr><th>ID</th><th>Name</th><th>Alerts</th><th>Created</th><th></th></tr>${admCfg.users.map(u=>`<tr><td>${esc(u.EmpID)}</td><td>${esc(u.Name)}</td><td>${u.Alerts?'🔔':'–'}</td><td class="mu">${esc(u.CreatedAt?new Date(u.CreatedAt).toLocaleDateString():'')}</td><td><div class="row"><button class="btn gh sm" data-rs="${esc(u.EmpID)}">Reset password</button><button class="btn gh sm" data-ud="${esc(u.EmpID)}">Delete</button></div></td></tr>`).join('')}</table></div></div>`}
+ if(admTab==='settings'){
+  const on=admCfg.settings.signup!=='off';
+  h+=`<div class="card"><h2>Sign-up</h2><p>Self sign-up on the permit page is <b>${on?'ON':'OFF'}</b>. ${on?'Anyone with the link can create an account with any free employee ID.':'Only accounts created here can login.'}</p><button class="btn" id="x_sgo">Turn sign-up ${on?'OFF':'ON'}</button></div>
+  <div class="card"><h2>Renewal requests</h2><p class="mu">They are created automatically every 5 minutes (and whenever someone has the dashboard open). Use this button to create any missing ones right now.</p><button class="btn" id="x_rgo">Create renewal requests now</button></div>`}
+ $('#admb').innerHTML=h;admBind()}
+function admBind(){
+ const R=$('#admb');
+ R.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{admTab=b.dataset.at;admDraw()});
+ R.querySelectorAll('[data-f="p"]').forEach(i=>i.oninput=()=>{$('#nm'+i.dataset.i).innerHTML=admNames(i.value)||'<b>No approvers</b>'});
+ const val=(i,f)=>R.querySelector(`[data-i="${i}"][data-f="${f}"]`).value.trim();
+ R.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const i=b.dataset.save,o=admCfg.areas[i];
+  const r=await admCall({action:'admin_area_save',dept:val(i,'d'),area:val(i,'a'),approvers:val(i,'p'),oldDept:o.Dept,oldArea:o.Area});
+  toast(r.ok?'Saved':(r.msg||'Failed'));if(r.ok)admReload()});
+ R.querySelectorAll('[data-adel]').forEach(b=>b.onclick=async()=>{const o=admCfg.areas[b.dataset.adel];if(!confirm('Delete area '+o.Dept+' / '+o.Area+'?'))return;
+  const r=await admCall({action:'admin_area_delete',dept:o.Dept,area:o.Area});toast(r.ok?'Deleted':(r.msg||'Failed'));if(r.ok)admReload()});
+ const n=$('#x_go');if(n)n.onclick=async()=>{const r=await admCall({action:'admin_area_save',dept:$('#x_d').value,area:$('#x_a').value,approvers:$('#x_p').value});
+  toast(r.ok?'Area added':(r.msg||'Failed'));if(r.ok)admReload()};
+ const u=$('#x_ugo');if(u)u.onclick=async()=>{const id=$('#x_uid').value.trim(),nm=$('#x_unm').value.trim(),pw=$('#x_upw').value;
+  if(!/^\d{3,10}$/.test(id)||!nm||pw.length<6)return toast('Numeric ID, name and a password of 6+ characters');
+  const r=await admCall({action:'admin_user_create',target:id,name:nm,newhash:await hsh(id,pw)});
+  toast(r.ok?'Account created':(r.msg||'Failed'));if(r.ok)admReload()};
+ R.querySelectorAll('[data-rs]').forEach(b=>b.onclick=async()=>{const t=b.dataset.rs,pw=prompt('Temporary password for '+t+' (6+ characters)');if(!pw)return;if(pw.length<6)return toast('Too short');
+  const r=await admCall({action:'adminreset',target:t,newhash:await hsh(t,pw)});toast(r.ok?'Password reset':(r.msg||'Failed'))});
+ R.querySelectorAll('[data-ud]').forEach(b=>b.onclick=async()=>{const t=b.dataset.ud;if(!confirm('Delete account '+t+'? Their permits stay.'))return;
+  const r=await admCall({action:'admin_user_delete',target:t});toast(r.ok?'Account deleted':(r.msg||'Failed'));if(r.ok)admReload()});
+ const sg=$('#x_sgo');if(sg)sg.onclick=async()=>{const r=await admCall({action:'admin_setting',key:'signup',value:admCfg.settings.signup==='off'?'on':'off'});toast(r.ok?'Saved':(r.msg||'Failed'));if(r.ok)admReload()};
+ const rg=$('#x_rgo');if(rg)rg.onclick=async()=>{const r=await call({action:'autorenew',force:true});toast(r.ok?('Created '+r.created+' request(s)'):(r.msg||'Failed'));load()}}
+['q','fs','fd'].forEach(i=>$('#'+i).addEventListener('input',render));
+let ip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').style.display=''});
+$('#inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('#inst').style.display='none'};
+window.addEventListener('appinstalled',()=>{$('#inst').style.display='none'});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('amns-permit.apk',{method:'HEAD'}).then(r=>{if(r.ok&&!window.matchMedia('(display-mode: standalone)').matches)$('#apk').style.display=''}).catch(()=>{});
+head();load().then(route);setInterval(()=>{if(!document.hidden)load()},30000);setInterval(render,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+setInterval(()=>{if(loading)return;const n=Math.max(0,Math.round((nextAt-Date.now())/1000));$('#live').textContent=lastUpd+' · refresh in '+n+'s'},1000);
+</script></body></html>
